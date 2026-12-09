@@ -225,10 +225,9 @@ export function ContactSection() {
           </div>
         </div>
 
-        {/* Giant Watermark */}
-        <div className="contact-giant-watermark" aria-hidden="true">
-          bit3labs
-        </div>
+      </div>
+      <div className="contact-giant-watermark" aria-hidden="true">
+        bit3labs
       </div>
     </section>
   );

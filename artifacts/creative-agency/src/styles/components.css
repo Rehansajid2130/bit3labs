@@ -997,10 +997,16 @@
 .contact-dark-section {
   background-color: var(--color-bg-dark);
   color: var(--color-text-light);
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
   padding-top: 60px;
   padding-bottom: 60px;
   position: relative;
   overflow: hidden;
+}
+
+.contact-dark-container {
+  z-index: 2;
 }
 
 .section-kicker-red {
@@ -1221,18 +1227,27 @@
 
 .contact-giant-watermark {
   position: absolute;
-  left: 0;
-  bottom: 30px;
+  left: 50%;
+  bottom: -0.38em;
+  transform: translateX(-50%);
   font-family: var(--font-display);
-  font-size: clamp(120px, 20vw, 320px);
+  font-size: 26vw;
   font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 255, 255, 0.065);
   pointer-events: none;
+  user-select: none;
   z-index: 1;
   white-space: nowrap;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .contact-giant-watermark {
+    text-box: trim-both cap alphabetic;
+    bottom: -0.5cap;
+  }
 }
 
 @media (max-width: 860px) {
